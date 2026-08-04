@@ -1,0 +1,25 @@
+{
+  "project": "MiProyecto",
+  "description": "{{LLENA_AQUÍ: Descripción breve del proyecto}}",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "require_approved_spec_to_implement": true,
+    "valid_status": ["pending", "spec_ready", "in_progress", "done", "blocked"],
+    "sdd_required_when": "feature has \"sdd\": true"
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "example_feature",
+      "title": "Feature de ejemplo",
+      "description": "Esta es una feature de ejemplo para ilustrar la estructura. Bórrala y añade las tuyas.",
+      "acceptance": [
+        "{{LLENA_AQUÍ: Criterio de aceptación 1}}",
+        "{{LLENA_AQUÍ: Criterio de aceptación 2}}"
+      ],
+      "sdd": true,
+      "status": "pending"
+    }
+  ]
+}
