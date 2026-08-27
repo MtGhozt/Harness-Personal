@@ -30,8 +30,10 @@ coverage/
 # Rust
 target/
 
-# Go
-bin/
+# Go build output (ignore bin/ contents; keep the harness launchers tracked)
+bin/*
+!bin/harness
+!bin/harness.cmd
 
 # Build outputs
 *.o
