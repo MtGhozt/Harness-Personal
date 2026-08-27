@@ -1,60 +1,75 @@
-# Harness Personal
+# SDD Harness — framework agnóstico
 
-Mi arnés personal de **Harness Engineering**. Lo uso como plantilla base para
-cualquier proyecto nuevo — personal, universidad, o cualquier cosa que necesite.
+Un **control-plane determinista** para Spec-Driven Development (SDD) y una
+**capa de conocimiento persistente y consciente de confianza**, extraído como
+framework reutilizable. No asume ningún proyecto concreto: todo el layout se
+resuelve desde un único `harness.config.json`.
 
-## Por qué existe este repo
+## Capacidades
 
-Porque este arnés no es solo un template más. Es la base sobre la que trabajo
-con IA de forma seria. Si lo borro, lo pierdo. Si quiero acceder desde otra
-computadora, no puedo. Si evoluciona, quiero ver cómo cambió.
+- **Máquina de estados SDD** determinista y con guardas:
+  `pending → spec_ready → in_progress → done` (+ `blocked`).
+- Comandos: `status`, `next`, `promote` (con guardas), `approve`
+  (puerta humana), `validate`, `tasks`, `review`, `context`.
+- **Conocimiento persistente** con ciclo de confianza:
+  `descubierto → UNVALIDATED → revisado → TRUSTED`.
+- `learn` (crear, `validate`, `promote`, `supersede`, `list`, `query`).
+- Memoria de fallos, conocimiento por agente y por tarea.
+- Entradas Markdown estructuradas con **procedencia**.
+- Generación de contexto filtrado por agente; lo `UNVALIDATED` siempre se
+  etiqueta claramente como no autoritativo.
+- **Cero dependencias en runtime** (solo Node built-ins, TypeScript strip-types).
 
-**Este repo resuelve eso:**
+## Requisitos
 
-- **Backup seguro.** Si borro la carpeta o se me daña el disco, está aquí.
-- **Accesible desde cualquier lado.** Otra computadora, otro país, otro browser.
-- **Historial de cambios.** Si mejoro el arnés, el commit history me dice
-  qué cambié, cuándo, y por qué.
-- **Evolución visible.** Cada iteración del arnés queda versionada.
+- Node.js >= 22.6 (soporte de `--experimental-strip-types`).
 
-## Qué es esto
+## Uso rápido
 
-Una plantilla vacía de Harness Engineering que copio en cualquier proyecto
-y me permite empezar a trabajar bajo la arquitectura de agentes de IA
-de forma autónoma y verificable.
+```bash
+# Desde la raíz de tu proyecto (donde esté harness.config.json):
+node --experimental-strip-types <ruta>/sdd-harness/harness/run.ts status
 
-Funciona con **cualquier lenguaje y framework**: Python, JavaScript/TypeScript,
-Rust, Go, Java, C#, lo que sea.
-
-## Cómo lo uso
-
-1. Copio `harness-template/` en la raíz de mi proyecto nuevo.
-2. Personalizo los archivos con `{{LLENA_AQUI}}` (architecture, conventions, etc.).
-3. Copio la config de mi herramienta de IA de `examples/` a la raíz.
-4. `./init.sh` → empiezo a trabajar.
-
-## Estructura
-
-```
-harness-template/
-├── AGENTS.md              # Punto de entrada universal
-├── CHECKPOINTS.md         # Criterios de "estado final correcto"
-├── feature_list.json      # Lista de tareas (1 feature de ejemplo)
-├── init.sh                # Verificación del entorno
-├── agents/                # 4 agentes: leader, spec_author, implementer, reviewer
-├── docs/                  # architecture, conventions, specs (SDD), verification
-├── examples/              # Configs para Claude, Cursor, opencode, Copilot
-├── progress/              # current.md + history.md
-├── specs/                 # Specs por feature (se llena con el tiempo)
-├── src/                   # Código (vacío, se llena por proyecto)
-└── tests/                 # Tests (vacío, se llena por proyecto)
+# O usa los launchers multiplataforma:
+./sdd-harness/bin/harness status          # sh
+sdd-harness\bin\harness.cmd status        # Windows
 ```
 
-## Reglas del arnés
+## Adoptar en un proyecto nuevo
 
-1. Una sola feature a la vez.
-2. No declarar `done` sin tests verdes.
-3. No saltar la fase de spec (SDD).
-4. No saltar la puerta de aprobación humana.
-5. Documentar mientras se trabaja, no al final.
-6. Dejar el repositorio limpio al cerrar.
+1. Copia `templates/` a la raíz de tu proyecto.
+2. Renombra `harness.config.json.example` → `harness.config.json` y ajústalo.
+3. Edita `feature_list.json`, `AGENTS.md`, `CHECKPOINTS.md`, `init.sh` y las
+   plantillas de `specs/_template` según tu proyecto.
+4. (Opcional) Crea `knowledge/*.md` vacíos usando las cabeceras de plantilla.
+
+El harness **no requiere** `harness.config.json`: si falta, aplica un conjunto
+de convenciones genéricas (ver valores por defecto en `harness/src/config.ts`).
+Sin embargo, lo recomendado es declarar explícitamente la configuración para
+que el layout sea evidente y versionable.
+
+## Configuración (`harness.config.json`)
+
+Ver `templates/harness.config.json.example` para la estructura completa.
+Campos clave:
+
+| Campo | Descripción |
+|---|---|
+| `root` | Raíz del proyecto (relativa a `harness.config.json`). |
+| `featuresFile` | Lista de features/estado (JSON). |
+| `specsDir` | Directorio de specs por feature. |
+| `progressDir` | Artefactos efímeros de sesión. |
+| `knowledgeDir` | Conocimiento persistente confiable + `unvalidated.md`. |
+| `agentsDir` | Definiciones de rol y KB por agente. |
+| `init` | Comando de verificación (ej. `{ "command": "bash", "args": ["init.sh"] }`). Vacío = deshabilitado. |
+| `agents` | Nombres de roles. |
+| `knowledgeFiles` | Archivos de conocimiento por categoría. |
+| `agentKnowledgePattern` | Plantilla de ruta de KB por agente (`agents/{agent}_kb.md`). |
+| `contextManifests` | Por rol: archivos `core` + categorías `knowledge` a surfacer. |
+
+## Extensiones
+
+Para añadir un nuevo rol de agente: agrégalo a `agents` y define su entrada en
+`contextManifests`. Para nuevas categorías de conocimiento genéricas, extiende
+`knowledgeFiles` y el tipo `Category` (en `config.ts`) — aunque `agent`/`task`
+ya cubren lo específico-por-rol y lo efímero-por-tarea.

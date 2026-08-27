@@ -1,0 +1,78 @@
+# Verification — How to prove the work works
+
+> Golden rule: **the agent does not say "it works", it demonstrates it.** Every
+> feature ends with executable evidence, not assertions.
+
+## Verification levels
+
+### Level 1 — Unit tests (mandatory)
+
+Every public function/module in `src/` has at least one test in `tests/` that:
+
+1. Covers the happy path.
+2. Covers at least one error path if the function can fail.
+
+<!-- CUSTOMIZE: Define the command to run tests. -->
+<!-- Examples: -->
+<!--   npm test / pnpm test / yarn test -->
+<!--   cargo test -->
+<!--   go test ./... -->
+<!--   python3 -m pytest -->
+<!--   make test -->
+<!--   dotnet test -->
+
+Command:
+```bash
+{{TEST_COMMAND}}
+```
+
+### Level 2 — Integration test (mandatory for UI/API features)
+
+Features that expose interfaces (CLI, API, UI) are verified end-to-end:
+
+```bash
+# CUSTOMIZE: example integration verification
+{{INTEGRATION_EXAMPLE}}
+```
+
+### Level 3 — Manual smoke test (optional but recommended)
+
+Before closing the session, run a real end-to-end flow against a test/temp
+environment:
+
+```bash
+# CUSTOMIZE: your project's end-to-end flow
+{{SMOKE_TEST_EXAMPLE}}
+```
+
+### Level 4 — Requirement traceability (mandatory for `"sdd": true` features)
+
+Every `R<n>` in `specs/<name>/requirements.md` must map to at least one
+concrete test in `tests/`. The reviewer rejects if coverage is missing.
+
+The implementer records the map in `progress/impl_<name>.md`:
+
+```markdown
+## Traceability
+- R1 → `test_example_default`
+- R2 → `test_example_limit`
+- R3 → `test_example_custom`
+```
+
+## Anti-patterns (do not)
+
+- "I added the command, it should work." → missing executable test.
+- A test that only checks the function does not throw. → must check the
+  concrete result.
+- Mocking the filesystem/DB. → use real isolated environments (temp dir,
+  containers, etc.).
+- Marking the feature `done` without passing `harness validate` / `./init.sh`.
+
+## Final verification before closing
+
+```bash
+harness validate      # must end with [OK] Environment ready
+```
+
+If `harness validate` is red, do **not** mark anything `done`. Note the block
+in `progress/current.md` with status `blocked` in `feature_list.json`.

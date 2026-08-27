@@ -1,0 +1,125 @@
+# Spec Driven Development (SDD)
+
+> This project follows a Kiro-style flow: requirements → design → tasks → code.
+> Code is not written until the spec is approved by a human.
+
+## Structure
+
+Every new feature with `"sdd": true` in `feature_list.json` gets a dedicated
+folder as soon as it leaves `pending`:
+
+```
+specs/<feature-name>/
+├── requirements.md   # WHAT is needed (EARS notation)
+├── design.md         # HOW it will be built (technical decisions)
+└── tasks.md          # Concrete steps to implement
+```
+
+The `feature-name` matches the `name` field of `feature_list.json`.
+
+## Feature states
+
+| State         | Meaning                                                          |
+|---------------|-----------------------------------------------------------------|
+| `pending`     | No spec. `spec_author` acts first.                              |
+| `spec_ready`  | Spec drafted. Awaiting human approval. No code touched.         |
+| `in_progress` | Spec approved. `implementer` working.                           |
+| `done`        | Code green, `reviewer` approved, session closed.               |
+| `blocked`     | Stuck. Reason in `progress/current.md`.                        |
+
+## The human approval gate
+
+The automated flow stops **once**: when `spec_author` finishes its three files,
+it sets the feature to `spec_ready` and stops. The human reads
+`specs/<feature>/` and says "approved" (or requests changes).
+
+Only then does the `leader` transition `spec_ready → in_progress` and launch
+the `implementer`. The harness enforces this: `harness promote <name>
+in_progress` fails without a recorded `harness approve <name>`.
+
+```
+pending → [spec_author] → spec_ready → ⏸ HUMAN → in_progress → [implementer → reviewer] → done
+```
+
+## requirements.md — strict EARS
+
+Requirements are written in **EARS** (Easy Approach to Requirements Syntax).
+Each requirement is a numbered paragraph using one of these five patterns:
+
+| Pattern       | Template                                              |
+|---------------|------------------------------------------------------|
+| **Ubiquitous** | `The system SHALL <action>.`                        |
+| **Event**      | `WHEN <trigger>, the system SHALL <action>.`        |
+| **State**      | `WHILE <state>, the system SHALL <action>.`         |
+| **Optional**   | `WHERE <optional feature>, the system SHALL <action>.` |
+| **Unwanted**   | `IF <unwanted event> THEN the system SHALL <action>.` |
+
+Hard rules:
+
+- Each requirement has a stable id: `R1`, `R2`, ...
+- Each requirement MUST be verifiable by at least one concrete test.
+- Do not mix multiple `SHALL`s in one requirement. If there is more than one, split it.
+- Do not use weak verbs ("could", "can", "supports"). Only `SHALL` / `SHALL NOT`.
+
+Example:
+
+```markdown
+## R1
+WHEN the user runs `my-command`, the system SHALL show the results sorted by
+default.
+
+## R2
+IF the `--limit` flag receives a value <= 0 THEN the system SHALL print an
+error to stderr and exit with a non-zero code.
+```
+
+## design.md — technical decisions
+
+Capture **before** touching code:
+
+- Which files are created / modified.
+- Which new signatures appear (functions, classes, commands).
+- Which exceptions/types are reused or added.
+- Which alternative was discarded and why (at least one).
+
+It is not engineering from first principles — lean on `docs/architecture.md`
+and `docs/conventions.md`. `design.md` documents the points where your feature
+touches the boundary of those rules.
+
+## tasks.md — executable checklist
+
+Discrete steps in order, each with a checkbox. Each task references at least
+one `R<n>` it covers.
+
+Example:
+
+```markdown
+- [ ] T1 — Add `example_cmd` in the main module. Covers: R1, R3.
+- [ ] T2 — Register subcommand with `--limit` flag. Covers: R1, R2.
+- [ ] T3 — Add `test_example_default` in tests. Covers: R1.
+- [ ] T4 — Add `test_example_invalid_limit` in tests. Covers: R2.
+```
+
+The `implementer` marks `[x]` each task as it completes. The `reviewer`
+rejects if any `[ ]` remains without documented justification.
+
+## Traceability (hard rule)
+
+- Every test in `tests/` must map to an `R<n>` of its spec.
+- Every `R<n>` must have at least one concrete test.
+- The `reviewer` checks this mapping explicitly and rejects if missing.
+
+The `implementer` records the map in `progress/impl_<name>.md`:
+
+```markdown
+## Traceability
+- R1 → `test_example_default`
+- R2 → `test_example_invalid_limit`
+- R3 → `test_example_custom`
+```
+
+## When SDD does NOT apply
+
+Features with `"sdd": false` or without the `sdd` field have no spec. SDD
+applies only forward. You may have legacy features without specs as the
+project grows.

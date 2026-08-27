@@ -1,0 +1,37 @@
+{
+  "root": ".",
+  "agentsFile": "AGENTS.md",
+  "featuresFile": "feature_list.json",
+  "specsDir": "specs",
+  "progressDir": "progress",
+  "knowledgeDir": "knowledge",
+  "agentsDir": "agents",
+  "checkpointsFile": "CHECKPOINTS.md",
+  "init": { "command": "bash", "args": ["init.sh"] },
+  "agents": ["leader", "spec_author", "implementer", "reviewer"],
+  "knowledgeFiles": {
+    "global": "knowledge/global.md",
+    "domain": "knowledge/domain.md",
+    "architecture": "knowledge/architecture.md",
+    "failure": "knowledge/failures.md"
+  },
+  "agentKnowledgePattern": "agents/{agent}_kb.md",
+  "contextManifests": {
+    "leader": {
+      "core": ["AGENTS.md", "feature_list.json", "progress/current.md"],
+      "knowledge": ["global", "architecture", "failure", "agent"]
+    },
+    "spec_author": {
+      "core": ["AGENTS.md", "docs/architecture.md", "docs/conventions.md", "docs/specs.md", "feature_list.json"],
+      "knowledge": ["domain", "global", "architecture", "failure", "agent"]
+    },
+    "implementer": {
+      "core": ["AGENTS.md", "docs/architecture.md", "docs/conventions.md", "docs/specs.md", "progress/current.md"],
+      "knowledge": ["domain", "architecture", "failure", "agent"]
+    },
+    "reviewer": {
+      "core": ["docs/architecture.md", "docs/conventions.md", "docs/specs.md", "CHECKPOINTS.md", "feature_list.json"],
+      "knowledge": ["domain", "architecture", "failure", "agent"]
+    }
+  }
+}

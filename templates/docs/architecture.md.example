@@ -1,0 +1,57 @@
+# Architecture — What "good work" means
+
+> This document defines the quality bar. Reviewer agents evaluate code against
+> this file. If it is not here, it is not a requirement.
+
+## Principles
+
+<!-- CUSTOMIZE: Define your project's architectural principles. -->
+<!-- Common examples: -->
+
+1. **Clear layers.** Describe your project structure (layers, modules,
+   services, etc.). Say what belongs in each and what must not be mixed.
+
+2. **Controlled dependencies.** Define which dependencies are allowed (only
+   stdlib, or only those listed in package.json/requirements.txt/Cargo.toml,
+   etc.). If a new one is needed, discuss it first (state `blocked`).
+
+3. **Explicit errors.** Functions that can fail throw exceptions or return
+   typed errors, never silently returning null/None/undefined.
+
+4. **Single responsibility.** Each module/file does one thing and does it well.
+
+5. **Testability.** Every component must be testable in isolation.
+
+## Project structure
+
+<!-- CUSTOMIZE: Describe your project's real structure. -->
+<!-- Example for a web app: -->
+
+```
+src/
+  models/        # Data models / entities
+  services/      # Business logic
+  controllers/   # Endpoints / handlers
+  utils/         # Reusable helper functions
+tests/
+  unit/          # Unit tests
+  integration/   # Integration tests
+```
+
+## Data flow
+
+<!-- CUSTOMIZE: Describe how data flows through your system. -->
+<!-- Example: -->
+
+```
+request → controller → service → model → database
+                                 ↓
+                           response ← controller
+```
+
+## What NOT to do
+
+- Do not use print/console.log for errors. Use the project's logging/error system.
+- Do not mix business logic with data access in the same file.
+- Do not call external services directly from controllers/routes.
+- Do not hardcode values that should be configurable.

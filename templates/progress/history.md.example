@@ -1,0 +1,18 @@
+# Session history
+
+> Append-only log. Each entry is the summary of one work session. Do not edit
+> past entries; only add to the end.
+
+---
+
+<!-- Template for a new entry:
+
+## [Date] — Feature: <name>
+
+- **Feature:** <id> — <name>
+- **Result:** done / blocked
+- **Summary:** <what was done>
+- **Files touched:** <list>
+- **Next step:** <what remains>
+
+-->

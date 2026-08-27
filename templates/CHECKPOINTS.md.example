@@ -1,0 +1,9 @@
+# CHECKPOINTS
+
+> Objective acceptance criteria for a feature to be considered "done".
+> The harness uses these to render the review template. Edit freely.
+
+- [ ] C1 — Feature behaves as specified in requirements.md
+- [ ] C2 — Tests cover the acceptance criteria
+- [ ] C3 — No regressions in existing functionality
+- [ ] C4 — Documentation updated where relevant

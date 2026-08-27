@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/schema.json",
+  "instructions": "Read AGENTS.md to orient yourself. Always act as the leader subagent defined in agents/leader.md. Your job is to decompose and coordinate, never to implement.",
+  "agents": {
+    "leader": {
+      "description": "Orchestrator. Receives the main task, splits the work and launches subagents. NEVER writes code directly.",
+      "file": "agents/leader.md"
+    },
+    "spec_author": {
+      "description": "Drafts Kiro-style specs (requirements/design/tasks) for a pending feature. NEVER writes code.",
+      "file": "agents/spec_author.md"
+    },
+    "implementer": {
+      "description": "Worker. Implements ONE feature per its approved spec. Writes code, tests and self-verifies.",
+      "file": "agents/implementer.md"
+    },
+    "reviewer": {
+      "description": "Automated reviewer. Approves or rejects the implementer's work against docs/ and CHECKPOINTS.md.",
+      "file": "agents/reviewer.md"
+    }
+  },
+  "rules": [
+    "Do not edit files in src/ or tests/ directly.",
+    "Do not mark features as done in feature_list.json.",
+    "Do not skip the spec phase or the human approval gate.",
+    "Write results to files, not in chat (anti-broken-telephone rule)."
+  ]
+}

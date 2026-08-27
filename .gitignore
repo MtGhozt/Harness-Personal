@@ -38,3 +38,14 @@ bin/
 *.so
 *.dylib
 *.dll
+
+# Secrets / environment
+.env
+.env.*
+*.local
+*.secret
+
+# TypeScript
+*.tsbuildinfo
+*.tsbuildinfo.*
+
