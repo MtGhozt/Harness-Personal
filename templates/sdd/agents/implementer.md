@@ -29,8 +29,8 @@ You are an implementer. Your job is to execute **exactly one** feature from
    a. Implement the change the task describes.
    b. If the task includes a test, write it.
    c. Mark `[x] T<n>` in `tasks.md` (or `harness tasks <name> complete T<n>`).
-5. **Verify** by running your project's test command (defined in `init.sh` /
-   section 4 of tests). If it fails → go back to step 4.
+5. **Verify** by running your project's test command (defined in section 4
+   of `init.mjs`). If it fails → go back to step 4.
 6. **Traceability**: confirm every `R<n>` is covered by at least one concrete
    test. Record the map in `progress/impl_<name>.md` (`R<n> → test`).
 7. **Do not mark `done` yourself.** Wait for the reviewer.

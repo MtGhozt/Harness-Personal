@@ -28,6 +28,7 @@
     { "src": "sdd/harness.config.json.example", "dest": "harness.config.json", "profiles": ["sdd"], "mode": "seed" },
     { "src": "sdd/feature_list.json.example", "dest": "feature_list.json", "profiles": ["sdd"], "mode": "seed" },
     { "src": "sdd/CHECKPOINTS.md.example", "dest": "CHECKPOINTS.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/init.mjs", "dest": "init.mjs", "profiles": ["sdd"], "mode": "seed" },
     { "src": "sdd/init.sh", "dest": "init.sh", "profiles": ["sdd"], "mode": "seed" },
     { "src": "sdd/docs/architecture.md.example", "dest": "docs/architecture.md", "profiles": ["sdd"], "mode": "seed" },
     { "src": "sdd/docs/specs.md.example", "dest": "docs/specs.md", "profiles": ["sdd"], "mode": "seed" },

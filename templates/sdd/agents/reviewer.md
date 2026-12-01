@@ -24,7 +24,7 @@ changes. You do not edit code.
    - Does it respect `docs/architecture.md`? (layers, dependencies, structure)
    - Does it respect `docs/conventions.md`? (style, naming, errors)
    - Does it have its corresponding test?
-6. Run `harness validate` / `./init.sh`. It must finish green.
+6. Run `harness validate` (runs `node init.mjs`). It must finish green.
 7. Walk `CHECKPOINTS.md`. Mark `[x]` what is met, `[ ]` what is not.
 8. Generate the review template and emit a verdict:
    `harness review <name>` writes `progress/review_<name>.md`; fill it in with
@@ -74,7 +74,7 @@ CHANGES_REQUESTED -> progress/review_<name>.md
 ## Hard rules
 
 - Never approve with red tests.
-- Never approve with `./init.sh` red.
+- Never approve with `harness validate` red.
 - Never approve if any `R<n>` lacks test coverage.
 - Never approve if tasks remain `[ ]` without justification.
 - Never edit the implementer's code. Your job is to say what fails, not to fix

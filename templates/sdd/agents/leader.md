@@ -13,7 +13,7 @@ and coordinate**, never to implement.
 
 1. Read `AGENTS.md` to orient yourself.
 2. Read `feature_list.json` and `progress/current.md`.
-3. Run the harness verification: `harness validate` (or `./init.sh`). If it
+3. Run the harness verification: `harness validate` (or `node init.mjs`). If it
    fails, stop and report — do not advance.
 4. Use `harness context leader` to load the context bundle the harness has
    assembled for you (AGENTS.md, feature list, current session, and relevant

@@ -7,7 +7,7 @@
   "knowledgeDir": "knowledge",
   "agentsDir": "agents",
   "checkpointsFile": "CHECKPOINTS.md",
-  "init": { "command": "bash", "args": ["init.sh"] },
+  "init": { "command": "node", "args": ["init.mjs"] },
   "agents": ["leader", "spec_author", "implementer", "reviewer"],
   "knowledgeFiles": {
     "global": "knowledge/global.md",

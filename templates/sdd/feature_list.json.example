@@ -1,5 +1,5 @@
 {
-  "project": "your-project-name",
+  "project": "{{PROJECT_NAME}}",
   "description": "One-line description of what this project is.",
   "features": [
     {
