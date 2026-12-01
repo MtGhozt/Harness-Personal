@@ -35,10 +35,19 @@ import {
 } from "./knowledge.ts";
 import { buildContext } from "./context.ts";
 import { runLearn } from "./learn.ts";
+import { initProject, syncCore, PROFILES, type Action, type PlanItem, type Profile } from "./scaffold.ts";
+import { runDoctor } from "./doctor.ts";
 
-const HELP = `harness — control-plane SDD + capa de conocimiento persistente y consciente de confianza
+const HELP = `harness — core compartido + perfiles lite (TDD) y sdd (control-plane SDD)
 
-Comandos:
+Adopción (cualquier perfil):
+  init <dir> [--profile lite|sdd] [--name <n>] [--dry-run]
+                                      Copia core + perfil (default lite); nunca pisa archivos existentes
+  sync <dir> --core-only [--write] [--force]
+                                      Actualiza solo lo core; dry-run salvo --write; backup en .harness/backup/
+  doctor [dir]                        Chequeo de solo lectura: archivos core, encoding, gate
+
+Perfil sdd:
   status [--json]                     Estado del workflow y violaciones de invariantes
   next [--json]                       Próxima transición según la tabla del leader
   promote <name> <state>              Transición de estado (con guardas)
@@ -156,6 +165,64 @@ function runContext(agent: string, feature: string | undefined): void {
   info(`Bundle: ${bundle.length} caracteres`);
 }
 
+const ACTION_LABEL: Record<Action, string> = {
+  create: "crear",
+  update: "actualizar",
+  "force-update": "actualizar (--force)",
+  "up-to-date": "al día",
+  "skip-exists": "existe, no se pisa",
+  "skip-edited": "editado por el usuario, se omite",
+  "skip-no-block": "sin bloque harness:core, se omite",
+  "skip-protected": "del proyecto, nunca se toca",
+};
+
+function printPlan(plan: PlanItem[], hideUpToDate: boolean): void {
+  for (const p of plan) {
+    if (hideUpToDate && p.action === "up-to-date") continue;
+    const line = `  [${ACTION_LABEL[p.action]}] ${p.dest} (${p.mode})`;
+    if (p.action === "skip-edited" || p.action === "skip-no-block") warn(line.trim());
+    else info(line);
+  }
+}
+
+function runInitCmd(dir: string | undefined, profile: string | undefined, name: string | undefined, dryRun: boolean): void {
+  if (!dir) die("uso: harness init <dir> [--profile lite|sdd] [--name <nombre>] [--dry-run]");
+  const prof = (profile || "lite") as Profile;
+  if (!PROFILES.includes(prof)) die(`Perfil desconocido: ${profile} (usá lite o sdd)`);
+  const r = initProject(dir, { profile: prof, name, dryRun });
+  printPlan(r.plan, false);
+  if (dryRun) {
+    info("Dry-run: no se escribió nada.");
+    return;
+  }
+  ok(`Harness ${prof} inicializado en ${r.dir} (proyecto "${r.state.projectName}")`);
+  info("Siguiente: completá los TODO de AGENTS.md (stack, mapa, gate), pineá el modelo en .cursor/agents/ y corré harness doctor.");
+}
+
+function runSyncCmd(dir: string | undefined, coreOnly: boolean, write: boolean, force: boolean): void {
+  if (!dir) die("uso: harness sync <dir> --core-only [--write] [--force]");
+  if (!coreOnly) die("harness sync solo soporta --core-only (nunca toca LESSONS.md, knowledge/ ni specs/)");
+  const r = syncCore(dir, { write, force });
+  printPlan(r.plan, true);
+  const changes = r.plan.filter((p) => ["create", "update", "force-update"].includes(p.action)).length;
+  if (!changes) ok("Core al día");
+  if (!write) {
+    if (changes) info(`Dry-run: ${changes} cambio(s) pendiente(s). Repetí con --write para aplicarlos.`);
+    return;
+  }
+  if (r.backupDir) info(`Backup de lo reemplazado en ${r.backupDir}`);
+  if (changes) ok(`${changes} archivo(s) core actualizados en ${r.dir}`);
+}
+
+function runDoctorCmd(dir: string): void {
+  const r = runDoctor(dir);
+  info(`harness doctor — ${r.dir}`);
+  for (const s of r.oks) ok(s);
+  for (const s of r.warnings) warn(s);
+  for (const s of r.errors) fail(s);
+  if (r.errors.length) process.exitCode = 1;
+}
+
 export function run(argv: string[]): void {
   const { values, positionals } = parseArgs({
     args: argv,
@@ -177,6 +244,12 @@ export function run(argv: string[]): void {
       reusable: { type: "boolean" },
       relevant: { type: "boolean" },
       json: { type: "boolean" },
+      profile: { type: "string" },
+      name: { type: "string" },
+      "dry-run": { type: "boolean" },
+      "core-only": { type: "boolean" },
+      write: { type: "boolean" },
+      force: { type: "boolean" },
     },
   });
 
@@ -187,6 +260,18 @@ export function run(argv: string[]): void {
   }
 
   switch (cmd) {
+    case "init": {
+      runInitCmd(positionals[1], values.profile as string | undefined, values.name as string | undefined, !!values["dry-run"]);
+      return;
+    }
+    case "sync": {
+      runSyncCmd(positionals[1], !!values["core-only"], !!values.write && !values["dry-run"], !!values.force);
+      return;
+    }
+    case "doctor": {
+      runDoctorCmd(positionals[1] || ".");
+      return;
+    }
     case "status": {
       printFeatures();
       if (checkInvariants(readFeatures()).length) process.exitCode = 1;

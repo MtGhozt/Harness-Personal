@@ -96,6 +96,42 @@ C:\ruta\a\Harness-Personal\bin\harness.cmd status
 node --experimental-strip-types /ruta/a/Harness-Personal/harness/run.ts status
 ```
 
+## Adoptar en un repo nuevo
+
+```powershell
+Set-Location C:\ruta\a\mi-repo
+C:\ruta\a\Harness-Personal\bin\harness.ps1 init . --name "Mi Proyecto"   # perfil lite
+# opt-in para repos grandes:  ... init . --name "Mi Proyecto" --profile sdd
+```
+
+1. `init` copia core + perfil, pone el nombre del proyecto y deja los `TODO`
+   para completar. No pisa archivos que ya existan (los lista como
+   "existe, no se pisa") y no trae lecciones ni knowledge de otros repos.
+   `--dry-run` muestra el plan sin escribir.
+2. Completá en `AGENTS.md` la descripción, el stack, el mapa del repo y el
+   comando de gate. Pineá un modelo en `.cursor/agents/<proyecto>-step.md` y
+   `-hard.md`.
+3. `harness doctor .` (solo lectura): archivos core presentes, UTF-8 sin BOM
+   y LF, gate configurado, modelos pineados. Sin red ni telemetría.
+4. Commiteá con `git add` de lo generado, incluido `.harness/state.json`
+   (`.harness/backup/` queda ignorado).
+
+## Actualizar el core en un repo ya adoptado
+
+```powershell
+C:\ruta\a\Harness-Personal\bin\harness.ps1 sync . --core-only           # dry-run: muestra el plan
+C:\ruta\a\Harness-Personal\bin\harness.ps1 sync . --core-only --write   # aplica
+```
+
+- Solo toca lo `managed` y los bloques `harness:core`. Nunca escribe
+  `docs/harness/LESSONS.md`, `knowledge/`, `specs/`, `feature_list.json` ni
+  las secciones de stack, mapa y gate de `AGENTS.md`.
+- Si editaste un archivo o bloque core, lo deja como está y avisa
+  ("editado por el usuario, se omite"). `--force` lo reemplaza igual.
+- Antes de escribir copia lo reemplazado a `.harness/backup/<fecha>/`.
+- Es idempotente: una segunda corrida no cambia nada. Nunca hace `git push`
+  (no corre git).
+
 ## Configuración `sdd` (`harness.config.json`)
 
 Ver `templates/sdd/harness.config.json.example` (y
