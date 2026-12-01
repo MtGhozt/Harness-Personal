@@ -44,6 +44,31 @@ puertas humanas de aprobación y memoria con niveles de confianza.
 pertenecen al proyecto: el harness los siembra vacíos una vez y nunca los
 vuelve a escribir.
 
+## Plantillas
+
+```
+templates/
+  manifest.json   qué archivo va a dónde, en qué perfil y en qué modo
+  core/           reglas duras, convenciones, LESSONS, punteros por herramienta
+  lite/           AGENTS.md + esqueletos de docs/harness/
+  sdd/            control-plane SDD (feature_list, specs, knowledge, agents, ...)
+```
+
+Cada entrada del manifest tiene un modo:
+
+- `managed`: el archivo entero es del harness (`CLAUDE.md`, `.junie/guidelines.md`,
+  `.github/copilot-instructions.md`, `.cursor/rules/<proyecto>.mdc`).
+- `block`: solo el bloque entre `<!-- harness:core:begin -->` y
+  `<!-- harness:core:end -->` es del harness; stack, mapa del repo y gate son del
+  proyecto (`AGENTS.md`, convenciones, `.cursor/agents/<proyecto>-step|hard.md`).
+- `seed`: se copia una vez y es del proyecto (`LESSONS.md`, `knowledge/`,
+  `specs/`, esqueletos de docs).
+
+Los punteros por herramienta son de una línea y apuntan a `AGENTS.md`. Las
+plantillas de `.cursor/agents/` traen `model: TODO-pinear-modelo`: pineá un
+modelo concreto antes de usarlas. `.cursorrules` está deprecado en Cursor y ya
+no se incluye; usá `.cursor/rules/<proyecto>.mdc` (con `alwaysApply: true`).
+
 ## Requisitos
 
 - Node.js >= 22.6 (TypeScript con `--experimental-strip-types`). Cero
@@ -73,7 +98,8 @@ node --experimental-strip-types /ruta/a/Harness-Personal/harness/run.ts status
 
 ## Configuración `sdd` (`harness.config.json`)
 
-Ver `templates/sdd/harness.config.json.example`. Si falta el archivo, se
+Ver `templates/sdd/harness.config.json.example` (y
+`templates/sdd/opencode.json.example` si usás OpenCode con roles). Si falta el archivo, se
 aplican los valores por defecto de `harness/src/config.ts`.
 
 | Campo | Descripción |

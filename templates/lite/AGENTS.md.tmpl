@@ -1,0 +1,87 @@
+# AGENTS.md — {{PROJECT_NAME}}
+
+<!-- TODO: una o dos frases: qué es el proyecto, para quién y qué NO es. -->
+
+## Stack
+
+<!-- TODO: completá y borrá lo que no aplique. -->
+- Lenguaje / runtime: TODO
+- Framework / librerías clave: TODO
+- Gestor de paquetes: TODO
+- Plataforma objetivo: TODO
+- Idioma: interfaz en TODO; código, commits y comentarios en TODO.
+
+## Mapa del repo
+
+| Ruta | Qué vive ahí |
+|---|---|
+| `TODO` | TODO |
+| `docs/harness/` | este harness: lecciones, arquitectura, features, testing, roadmap |
+
+## Gate (cada commit de código)
+
+```
+TODO: comando de gate
+```
+
+<!-- Ej.: `pnpm test`, `cargo test -q`, `pytest -q`, `go test ./...`. Todo en verde antes de cada commit. -->
+
+## Reglas del proyecto
+
+<!-- TODO: reglas duras propias (stack fijo, límites de RAM, privacidad, dependencias permitidas). Borrá la sección si no hay. -->
+
+## Skills (opcional)
+
+<!-- Índice corto de 2–4 skills con su trigger. Borrá la sección si no usás skills.
+| Skill | Cuándo usarla |
+|---|---|
+| `nombre` | trigger |
+-->
+
+<!-- harness:core:begin -->
+<!-- Bloque gestionado por `harness sync --core-only`. Editá fuera de este bloque; si lo editás, sync lo respeta y no lo pisa. -->
+## Antes de empezar
+
+1. Leé este archivo y `docs/harness/LESSONS.md` (errores a no repetir).
+2. Mirá `docs/harness/ARCHITECTURE.md` para los módulos que vas a tocar y
+   `docs/harness/FEATURES.md` para no rehacer ni romper lo que existe.
+3. `docs/harness/TESTING.md`: cómo se testea y qué no se puede testear.
+4. `git status` y `git log --oneline -10`: rama actual y qué está sin commitear.
+
+{{include core/AGENTS.rules.md}}
+
+## Flujo de trabajo
+
+**TDD cuando hay un resultado claro.** Si existe un test determinista para lo pedido:
+RED visible (correlo y miralo fallar por el motivo esperado) → implementación mínima → GREEN →
+refactor sin cambiar comportamiento.
+
+- Un test RED por regla pedida; un test de regresión por comando u opción tocada.
+- Si no hay un test significativo (glue de UI, docs, config), explicá la excepción en el reporte
+  y corré el gate igual. Nada de tests de relleno.
+- La lógica va en funciones puras testeables; la capa de UI/IO queda fina.
+
+**Trabajo proporcional.** Lo chico y entendido se hace en línea, sin documento de tarea. Creá un
+único `docs/harness/progress/<nombre>.md` solo cuando el trabajo no se pueda retomar con el
+pedido + `git diff` (varias sesiones, decisiones abiertas). Al cerrar, borralo o resumilo en
+`FEATURES.md`.
+
+**Delegación con motivo.** El chat principal trabaja en línea por defecto. Delegá a un subagente
+pineado (`.cursor/agents/{{PROJECT_SLUG}}-step` o `{{PROJECT_SLUG}}-hard`) solo con un motivo
+nombrado:
+
+- exploración que se pasa de un lote corto de lecturas;
+- escritores en paralelo sobre archivos disjuntos;
+- un chat largo que hay que partir;
+- verificación independiente de un cambio de alto riesgo.
+
+Si hay duda, no delegues. El número de archivos no decide.
+
+## Después de cada tarea
+
+- Gate en verde y un commit por paso.
+- Entrada en `docs/harness/LESSONS.md` si un error costó tiempo.
+- Actualizá `FEATURES.md` (comportamiento nuevo o cambiado), `ROADMAP.md` (lo que falta),
+  `ARCHITECTURE.md` (módulos o flujo de datos) y `TESTING.md` (patrones de test nuevos).
+  Reemplazá líneas viejas en vez de agregar al infinito.
+<!-- harness:core:end -->

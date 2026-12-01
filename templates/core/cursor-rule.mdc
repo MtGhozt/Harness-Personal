@@ -1,0 +1,8 @@
+---
+description: Reglas de {{PROJECT_NAME}} (puntero a AGENTS.md)
+alwaysApply: true
+---
+
+Todas las reglas de este repo viven en `AGENTS.md` en la raíz. Leelo antes de cualquier cambio y
+después `docs/harness/LESSONS.md`. Seguí la sección "Presupuesto de tokens" y corré el gate de
+`AGENTS.md` antes de cada commit.

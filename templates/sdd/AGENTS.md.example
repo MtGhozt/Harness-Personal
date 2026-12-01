@@ -1,0 +1,73 @@
+# AGENTS.md — {{PROJECT_NAME}}
+
+<!-- TODO: una o dos frases: qué es el proyecto, para quién y qué NO es. -->
+
+## Stack
+
+<!-- TODO: completá y borrá lo que no aplique. -->
+- Lenguaje / runtime: TODO
+- Framework / librerías clave: TODO
+- Gestor de paquetes: TODO
+- Idioma: interfaz en TODO; código, commits y comentarios en TODO.
+
+## Mapa del repo
+
+| Ruta | Qué vive ahí |
+|---|---|
+| `TODO` | código del proyecto |
+| `feature_list.json` | features con su estado |
+| `specs/<feature>/` | `requirements.md` + `design.md` + `tasks.md` |
+| `docs/architecture.md` | qué significa "bien hecho" acá |
+| `docs/conventions.md` | estilo, nombres, encoding, PowerShell, git |
+| `docs/specs.md` | proceso SDD y puerta de aprobación |
+| `knowledge/` | conocimiento persistente con niveles de confianza (del proyecto) |
+| `agents/` | roles y KB por agente |
+| `progress/` | artefactos efímeros de sesión |
+| `docs/harness/LESSONS.md` | errores a no repetir |
+
+## Gate
+
+`harness validate` (corre el `init` de `harness.config.json` + chequeos SDD). Tiene que quedar
+verde antes de marcar una feature `done`.
+
+## Reglas del proyecto
+
+<!-- TODO: reglas duras propias. Borrá la sección si no hay. -->
+
+<!-- harness:core:begin -->
+<!-- Bloque gestionado por `harness sync --core-only`. Editá fuera de este bloque; si lo editás, sync lo respeta y no lo pisa. -->
+## Antes de empezar
+
+1. Leé este archivo y `docs/harness/LESSONS.md`.
+2. `harness validate`: si falla, pará y reportá.
+3. `feature_list.json` y `progress/current.md` para saber el estado.
+4. `docs/specs.md` antes de tocar una feature con `"sdd": true`.
+
+{{include core/AGENTS.rules.md}}
+
+## Flujo SDD
+
+```
+pending → [spec_author] → spec_ready → HUMANO → in_progress → [implementer → reviewer] → done
+```
+
+- Una feature a la vez. `harness next` dice qué rol toca.
+- El chat principal actúa como `leader` (`agents/leader.md`): descompone y coordina. El código lo
+  escribe `implementer` sobre una spec aprobada; `reviewer` valida contra `CHECKPOINTS.md`.
+- Nunca saltees la spec ni la puerta humana entre `spec_ready` e `in_progress`
+  (`harness approve <feature>` la registra un humano).
+- Nunca marques `done` a mano: `harness promote <feature> done` exige tasks `[x]`, review
+  `APPROVED` y gate verde.
+- Anti teléfono descompuesto: los subagentes escriben resultados en archivos
+  (`specs/<feature>/…`, `progress/impl_<feature>.md`) y devuelven solo la referencia.
+- Conocimiento nuevo con `harness learn` (entra `UNVALIDATED`); solo un humano o el reviewer lo
+  promueve con `harness learn validate <id>`. Lo obsoleto se marca con
+  `harness learn supersede <id> --by <id-nuevo>`, también si ya era `TRUSTED`.
+- `harness context <rol>` arma el bundle: lo `UNVALIDATED` va etiquetado como no autoritativo.
+
+## Después de cada tarea
+
+- Gate en verde; un commit por paso.
+- Entrada en `docs/harness/LESSONS.md` si un error costó tiempo.
+- Dejá el repo limpio: sin archivos temporales ni prints de debug.
+<!-- harness:core:end -->

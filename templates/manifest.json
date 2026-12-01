@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "modes": {
+    "managed": "Archivo entero del harness. sync lo actualiza si el proyecto no lo editó.",
+    "block": "Solo el bloque entre <!-- harness:core:begin --> y <!-- harness:core:end --> es del harness; el resto es del proyecto.",
+    "seed": "Se copia una vez en init y nunca más se escribe. Pertenece al proyecto."
+  },
+  "entries": [
+    { "src": "lite/AGENTS.md.tmpl", "dest": "AGENTS.md", "profiles": ["lite"], "mode": "block" },
+    { "src": "sdd/AGENTS.md.example", "dest": "AGENTS.md", "profiles": ["sdd"], "mode": "block" },
+
+    { "src": "core/CLAUDE.md.tmpl", "dest": "CLAUDE.md", "profiles": ["lite", "sdd"], "mode": "managed" },
+    { "src": "core/junie-guidelines.md", "dest": ".junie/guidelines.md", "profiles": ["lite", "sdd"], "mode": "managed" },
+    { "src": "core/copilot-instructions.md", "dest": ".github/copilot-instructions.md", "profiles": ["lite", "sdd"], "mode": "managed" },
+    { "src": "core/cursor-rule.mdc", "dest": ".cursor/rules/{{PROJECT_SLUG}}.mdc", "profiles": ["lite", "sdd"], "mode": "managed" },
+    { "src": "core/cursor-agent-step.md", "dest": ".cursor/agents/{{PROJECT_SLUG}}-step.md", "profiles": ["lite", "sdd"], "mode": "block" },
+    { "src": "core/cursor-agent-hard.md", "dest": ".cursor/agents/{{PROJECT_SLUG}}-hard.md", "profiles": ["lite", "sdd"], "mode": "block" },
+    { "src": "core/CONVENTIONS.md", "dest": "docs/harness/CONVENTIONS.md", "profiles": ["lite"], "mode": "block" },
+    { "src": "core/CONVENTIONS.md", "dest": "docs/conventions.md", "profiles": ["sdd"], "mode": "block" },
+    { "src": "core/LESSONS.md", "dest": "docs/harness/LESSONS.md", "profiles": ["lite", "sdd"], "mode": "seed" },
+    { "src": "core/gitattributes", "dest": ".gitattributes", "profiles": ["lite", "sdd"], "mode": "seed" },
+
+    { "src": "lite/ARCHITECTURE.md", "dest": "docs/harness/ARCHITECTURE.md", "profiles": ["lite"], "mode": "seed" },
+    { "src": "lite/FEATURES.md", "dest": "docs/harness/FEATURES.md", "profiles": ["lite"], "mode": "seed" },
+    { "src": "lite/TESTING.md", "dest": "docs/harness/TESTING.md", "profiles": ["lite"], "mode": "seed" },
+    { "src": "lite/ROADMAP.md", "dest": "docs/harness/ROADMAP.md", "profiles": ["lite"], "mode": "seed" },
+
+    { "src": "sdd/harness.config.json.example", "dest": "harness.config.json", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/feature_list.json.example", "dest": "feature_list.json", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/CHECKPOINTS.md.example", "dest": "CHECKPOINTS.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/init.sh", "dest": "init.sh", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/docs/architecture.md.example", "dest": "docs/architecture.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/docs/specs.md.example", "dest": "docs/specs.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/docs/verification.md.example", "dest": "docs/verification.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/progress/current.md.example", "dest": "progress/current.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/progress/history.md.example", "dest": "progress/history.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/specs/_template/requirements.md", "dest": "specs/_template/requirements.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/specs/_template/design.md", "dest": "specs/_template/design.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/specs/_template/tasks.md", "dest": "specs/_template/tasks.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/knowledge/global.md", "dest": "knowledge/global.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/knowledge/domain.md", "dest": "knowledge/domain.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/knowledge/architecture.md", "dest": "knowledge/architecture.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/knowledge/failures.md", "dest": "knowledge/failures.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/knowledge/unvalidated.md", "dest": "knowledge/unvalidated.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/leader.md", "dest": "agents/leader.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/spec_author.md", "dest": "agents/spec_author.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/implementer.md", "dest": "agents/implementer.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/reviewer.md", "dest": "agents/reviewer.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/leader_kb.md", "dest": "agents/leader_kb.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/spec_author_kb.md", "dest": "agents/spec_author_kb.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/implementer_kb.md", "dest": "agents/implementer_kb.md", "profiles": ["sdd"], "mode": "seed" },
+    { "src": "sdd/agents/reviewer_kb.md", "dest": "agents/reviewer_kb.md", "profiles": ["sdd"], "mode": "seed" }
+  ]
+}
