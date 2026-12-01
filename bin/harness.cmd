@@ -1,5 +1,5 @@
 @echo off
-rem Windows launcher for the SDD harness.
+rem cmd launcher for the harness.
 rem
 rem Run it from YOUR project root so the harness resolves its config and
 rem project paths relative to the current directory:

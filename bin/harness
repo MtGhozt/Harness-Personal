@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Cross-platform launcher for the SDD harness.
-# Usage: ./bin/harness <command> [args...]
+# Shell launcher for the harness.
+# Usage: /path/to/Harness-Personal/bin/harness <command> [args...]
 #
 # Run it from your project root; the harness resolves its config and project
 # paths relative to the current directory. This script locates harness/run.ts
-# next to itself and does NOT change the working directory.
+# one level above itself and does NOT change the working directory.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
-exec node --experimental-strip-types "$HERE/harness/run.ts" "$@"
+exec node --experimental-strip-types "$HERE/../harness/run.ts" "$@"

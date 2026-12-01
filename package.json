@@ -7,6 +7,7 @@
   "bin": { "harness": "harness/run.ts" },
   "engines": { "node": ">=22.6" },
   "scripts": {
-    "harness": "node --experimental-strip-types harness/run.ts"
+    "harness": "node --experimental-strip-types harness/run.ts",
+    "test": "node --experimental-strip-types --test \"harness/test/*.test.ts\""
   }
 }
