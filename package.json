@@ -1,9 +1,9 @@
 {
-  "name": "sdd-harness",
+  "name": "harness-personal",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Project-agnostic Spec-Driven Development agent control-plane and persistent, confidence-aware knowledge layer.",
+  "description": "Agent harness for personal projects: shared core rules plus lite (TDD) and opt-in SDD adoption profiles.",
   "bin": { "harness": "harness/run.ts" },
   "engines": { "node": ">=22.6" },
   "scripts": {

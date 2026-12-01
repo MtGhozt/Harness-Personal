@@ -1,57 +1,80 @@
-# SDD Harness — framework agnóstico
+# Harness-Personal
 
-Un **control-plane determinista** para Spec-Driven Development (SDD) y una
-**capa de conocimiento persistente y consciente de confianza**, extraído como
-framework reutilizable. No asume ningún proyecto concreto: todo el layout se
-resuelve desde un único `harness.config.json`.
+Un harness para trabajar con agentes de código (Cursor, Claude, Copilot, Junie,
+OpenCode) en proyectos personales. Se separa en un **core** compartido y dos
+**perfiles** de adopción:
 
-## Capacidades
+| Pieza | Para quién | Qué trae |
+|---|---|---|
+| **core** | todos | Reglas duras (encoding, PowerShell, git), formato de lecciones, presupuesto de tokens, punteros por herramienta, launchers. |
+| **`lite`** (default) | proyectos personales | `AGENTS.md` + `docs/harness/` (lecciones, arquitectura, features, testing, roadmap). TDD y trabajo proporcional. |
+| **`sdd`** (opt-in) | repos grandes con varias features en paralelo | Control-plane Spec-Driven Development: `feature_list.json`, `specs/`, `knowledge/`, roles en `agents/`, `CHECKPOINTS.md`, `progress/`. |
 
-- **Máquina de estados SDD** determinista y con guardas:
+El camino normal es `lite`. `sdd` solo vale la pena cuando el repo necesita
+puertas humanas de aprobación y memoria con niveles de confianza.
+
+## Perfil `lite`: TDD + trabajo proporcional
+
+- **Test-first** cuando existe un test determinista y un resultado claro:
+  RED visible → implementar → GREEN → refactor. Un test RED por regla pedida y
+  uno de regresión por comando u opción tocada. Si no hay test significativo,
+  se explica la excepción y se corre el gate igual. Nada de tests de relleno.
+- **Proporcional:** lo chico y entendido se hace en línea, sin documento de
+  tarea. Un único `docs/harness/progress/<nombre>.md` solo cuando el trabajo no
+  se pueda retomar con el pedido + `git diff`.
+- **El chat principal trabaja en línea.** Delega a un subagente pineado solo
+  con un motivo nombrado (exploración larga, escritores en paralelo en archivos
+  disjuntos, chat que hay que partir, verificación independiente de un cambio
+  de alto riesgo). El número de archivos no decide.
+- **Lecciones:** cada error que costó tiempo deja una entrada en
+  `docs/harness/LESSONS.md` (síntoma → causa → fix + commit → guarda).
+
+## Perfil `sdd`: control-plane determinista
+
+- Máquina de estados con guardas:
   `pending → spec_ready → in_progress → done` (+ `blocked`).
-- Comandos: `status`, `next`, `promote` (con guardas), `approve`
-  (puerta humana), `validate`, `tasks`, `review`, `context`.
-- **Conocimiento persistente** con ciclo de confianza:
-  `descubierto → UNVALIDATED → revisado → TRUSTED`.
-- `learn` (crear, `validate`, `promote`, `supersede`, `list`, `query`).
-- Memoria de fallos, conocimiento por agente y por tarea.
-- Entradas Markdown estructuradas con **procedencia**.
-- Generación de contexto filtrado por agente; lo `UNVALIDATED` siempre se
-  etiqueta claramente como no autoritativo.
-- **Cero dependencias en runtime** (solo Node built-ins, TypeScript strip-types).
+- Comandos: `status`, `next`, `promote`, `approve` (puerta humana),
+  `validate`, `tasks`, `review`, `context`, `learn`.
+- Conocimiento persistente con ciclo de confianza:
+  `descubierto → UNVALIDATED → revisado → TRUSTED → (SUPERSEDED)`.
+  `harness context` nunca presenta lo `UNVALIDATED` como autoritativo.
+- Todo el layout sale de `harness.config.json`.
+
+`knowledge/`, `specs/`, `feature_list.json` y `docs/harness/LESSONS.md`
+pertenecen al proyecto: el harness los siembra vacíos una vez y nunca los
+vuelve a escribir.
 
 ## Requisitos
 
-- Node.js >= 22.6 (soporte de `--experimental-strip-types`).
+- Node.js >= 22.6 (TypeScript con `--experimental-strip-types`). Cero
+  dependencias en runtime.
+- Ni `bash` ni `python3` son obligatorios en Windows.
 
-## Uso rápido
+## Uso
 
-```bash
-# Desde la raíz de tu proyecto (donde esté harness.config.json):
-node --experimental-strip-types <ruta>/sdd-harness/harness/run.ts status
+Desde la raíz de **tu** proyecto (el harness resuelve rutas relativas al
+directorio actual; los launchers no lo cambian):
 
-# O usa los launchers multiplataforma:
-./sdd-harness/bin/harness status          # sh
-sdd-harness\bin\harness.cmd status        # Windows
+```powershell
+# PowerShell
+C:\ruta\a\Harness-Personal\bin\harness.ps1 status
+
+# cmd
+C:\ruta\a\Harness-Personal\bin\harness.cmd status
 ```
 
-## Adoptar en un proyecto nuevo
+```bash
+# sh / Git Bash
+/ruta/a/Harness-Personal/bin/harness status
 
-1. Copia `templates/` a la raíz de tu proyecto.
-2. Renombra `harness.config.json.example` → `harness.config.json` y ajústalo.
-3. Edita `feature_list.json`, `AGENTS.md`, `CHECKPOINTS.md`, `init.sh` y las
-   plantillas de `specs/_template` según tu proyecto.
-4. (Opcional) Crea `knowledge/*.md` vacíos usando las cabeceras de plantilla.
+# o directo con node
+node --experimental-strip-types /ruta/a/Harness-Personal/harness/run.ts status
+```
 
-El harness **no requiere** `harness.config.json`: si falta, aplica un conjunto
-de convenciones genéricas (ver valores por defecto en `harness/src/config.ts`).
-Sin embargo, lo recomendado es declarar explícitamente la configuración para
-que el layout sea evidente y versionable.
+## Configuración `sdd` (`harness.config.json`)
 
-## Configuración (`harness.config.json`)
-
-Ver `templates/harness.config.json.example` para la estructura completa.
-Campos clave:
+Ver `templates/sdd/harness.config.json.example`. Si falta el archivo, se
+aplican los valores por defecto de `harness/src/config.ts`.
 
 | Campo | Descripción |
 |---|---|
@@ -59,17 +82,13 @@ Campos clave:
 | `featuresFile` | Lista de features/estado (JSON). |
 | `specsDir` | Directorio de specs por feature. |
 | `progressDir` | Artefactos efímeros de sesión. |
-| `knowledgeDir` | Conocimiento persistente confiable + `unvalidated.md`. |
-| `agentsDir` | Definiciones de rol y KB por agente. |
-| `init` | Comando de verificación (ej. `{ "command": "bash", "args": ["init.sh"] }`). Vacío = deshabilitado. |
+| `knowledgeDir` | Conocimiento persistente + `unvalidated.md`. |
+| `agentsDir` | Roles y KB por agente. |
+| `init` | Comando del gate (ej. `{ "command": "node", "args": ["init.mjs"] }`). Vacío = deshabilitado. |
 | `agents` | Nombres de roles. |
-| `knowledgeFiles` | Archivos de conocimiento por categoría. |
-| `agentKnowledgePattern` | Plantilla de ruta de KB por agente (`agents/{agent}_kb.md`). |
-| `contextManifests` | Por rol: archivos `core` + categorías `knowledge` a surfacer. |
+| `knowledgeFiles` | Archivo de conocimiento por categoría. |
+| `agentKnowledgePattern` | Ruta de KB por agente (`agents/{agent}_kb.md`). |
+| `contextManifests` | Por rol: archivos `core` + categorías `knowledge`. |
 
-## Extensiones
-
-Para añadir un nuevo rol de agente: agrégalo a `agents` y define su entrada en
-`contextManifests`. Para nuevas categorías de conocimiento genéricas, extiende
-`knowledgeFiles` y el tipo `Category` (en `config.ts`) — aunque `agent`/`task`
-ya cubren lo específico-por-rol y lo efímero-por-tarea.
+Para un rol nuevo: agregalo a `agents` y definí su entrada en
+`contextManifests`.
