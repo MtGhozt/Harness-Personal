@@ -19,6 +19,7 @@
     { "src": "core/CONVENTIONS.md", "dest": "docs/conventions.md", "profiles": ["sdd"], "mode": "block" },
     { "src": "core/LESSONS.md", "dest": "docs/harness/LESSONS.md", "profiles": ["lite", "sdd"], "mode": "seed" },
     { "src": "core/gitattributes", "dest": ".gitattributes", "profiles": ["lite", "sdd"], "mode": "seed" },
+    { "src": "core/editorconfig", "dest": ".editorconfig", "profiles": ["lite", "sdd"], "mode": "seed" },
 
     { "src": "lite/ARCHITECTURE.md", "dest": "docs/harness/ARCHITECTURE.md", "profiles": ["lite"], "mode": "seed" },
     { "src": "lite/FEATURES.md", "dest": "docs/harness/FEATURES.md", "profiles": ["lite"], "mode": "seed" },

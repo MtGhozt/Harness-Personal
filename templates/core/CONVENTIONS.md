@@ -30,7 +30,9 @@ decisión contraintuitiva). Los nombres hacen el resto.
 ## Encoding y fin de línea
 
 - Todo archivo de texto: UTF-8 sin BOM, LF. El repo lleva `.gitattributes` con
-  `* text=auto eol=lf` para que `core.autocrlf=true` no meta CRLF en el árbol de trabajo.
+  `* text=auto eol=lf` para que `core.autocrlf=true` no meta CRLF en el árbol de trabajo, y
+  `.editorconfig` con `end_of_line = lf`: sin él, en Windows el editor (y las herramientas de
+  escritura de los agentes) pueden guardar CRLF aunque el commit quede en LF.
 - Escribí archivos con las herramientas del editor o con Node: `writeFileSync(ruta, texto, "utf8")`
   no agrega BOM.
 - Nunca en Windows PowerShell 5.1: `Set-Content`, `Out-File`, `Add-Content`, `>`, `>>`. Escriben

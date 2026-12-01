@@ -132,6 +132,11 @@ C:\ruta\a\Harness-Personal\bin\harness.ps1 sync . --core-only --write   # aplica
 - Es idempotente: una segunda corrida no cambia nada. Nunca hace `git push`
   (no corre git).
 
+## Desarrollo del harness
+
+Gate de este repo: `node --run test` (o `npm test`), con `node:test` y sin
+dependencias. Las lecciones propias viven en `docs/harness/LESSONS.md`.
+
 ## Configuración `sdd` (`harness.config.json`)
 
 Ver `templates/sdd/harness.config.json.example` (y

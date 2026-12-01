@@ -74,6 +74,7 @@ test("init defaults to the lite profile and fills the project name", () => {
       ".cursor/agents/my-app-step.md",
       ".cursor/agents/my-app-hard.md",
       ".gitattributes",
+      ".editorconfig",
       "docs/harness/LESSONS.md",
       "docs/harness/ARCHITECTURE.md",
       "docs/harness/FEATURES.md",

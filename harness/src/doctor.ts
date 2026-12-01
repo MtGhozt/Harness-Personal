@@ -89,6 +89,9 @@ export function runDoctor(dirArg: string): DoctorReport {
   const ga = join(dir, ".gitattributes");
   if (!existsSync(ga) || !/eol=lf/.test(readFileSync(ga, "utf8")))
     r.warnings.push(".gitattributes sin eol=lf: con core.autocrlf=true git puede meter CRLF");
+  const ec = join(dir, ".editorconfig");
+  if (!existsSync(ec) || !/end_of_line\s*=\s*lf/.test(readFileSync(ec, "utf8")))
+    r.warnings.push(".editorconfig sin end_of_line = lf: en Windows los editores pueden guardar CRLF");
 
   return r;
 }
