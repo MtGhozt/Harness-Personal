@@ -4,7 +4,7 @@ import {
   PATHS,
   KNOWLEDGE_FILES,
   agentKbPath,
-  config,
+  knowledgeEntryFiles,
   type KnowledgeEntry,
   type Category,
   type Confidence,
@@ -110,10 +110,16 @@ export function appendEntry(file: string, entry: KnowledgeEntry): void {
   writeFileSync(file, content + "\n", "utf8");
 }
 
+/** Free text before the first structured entry (the file's own header/notes). */
+export function preambleOf(txt: string): string {
+  const i = txt.search(/<!--\s*knowledge-entry\s*\n/);
+  return (i === -1 ? txt : txt.slice(0, i)).replace(/\s*$/, "") + "\n";
+}
+
 export function writeAll(file: string, entries: KnowledgeEntry[]): void {
   const dir = dirname(file);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  const header = fileHeader(file);
+  const header = existsSync(file) ? preambleOf(readFileSync(file, "utf8")) : fileHeader(file);
   const body = entries.map(formatEntry).join("\n");
   writeFileSync(file, header + (body ? "\n" + body : "") + "\n", "utf8");
 }
@@ -166,13 +172,23 @@ export function promoteEntry(id: string, by: string): { entry: KnowledgeEntry; t
   return { entry: e, to };
 }
 
+export function findEntryLocation(id: string): { file: string; entries: KnowledgeEntry[]; index: number } | null {
+  for (const file of knowledgeEntryFiles()) {
+    const entries = parseEntries(file);
+    const index = entries.findIndex((x) => x.id === id);
+    if (index !== -1) return { file, entries, index };
+  }
+  return null;
+}
+
+/** Marks an entry SUPERSEDED wherever it lives (unvalidated or a TRUSTED layer). */
 export function supersedeEntry(id: string, byId: string): KnowledgeEntry {
-  const entries = unvalidatedEntries();
-  const e = entries.find((x) => x.id === id);
-  if (!e) throw new Error(`Entry ${id} no encontrado en knowledge/unvalidated.md`);
+  const loc = findEntryLocation(id);
+  if (!loc) throw new Error(`Entry ${id} no encontrado en knowledge/ ni en las KB por agente`);
+  const e = loc.entries[loc.index];
   e.status = "SUPERSEDED";
   e.validated = `${new Date().toISOString()} supersededBy:${byId}`;
-  writeAll(PATHS.unvalidated, entries);
+  writeAll(loc.file, loc.entries);
   return e;
 }
 
@@ -184,15 +200,7 @@ export interface KFilter {
 }
 
 export function collectAll(): KnowledgeEntry[] {
-  const files = [
-    PATHS.unvalidated,
-    KNOWLEDGE_FILES.global,
-    KNOWLEDGE_FILES.domain,
-    KNOWLEDGE_FILES.architecture,
-    KNOWLEDGE_FILES.failure,
-    ...config.agents.map((a) => agentKbPath(a)),
-  ];
-  return files.flatMap(parseEntries);
+  return knowledgeEntryFiles().flatMap(parseEntries);
 }
 
 export function filterEntries(entries: KnowledgeEntry[], f: KFilter): KnowledgeEntry[] {

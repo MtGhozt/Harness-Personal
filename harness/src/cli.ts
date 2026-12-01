@@ -49,7 +49,7 @@ Comandos:
   context <agent> [--feature <n>]     Bundle de contexto (escribe progress/context_<agent>.md)
   learn --category <cat> ... "<body>" Persiste conocimiento (siempre UNVALIDATED)
   learn validate <id> [--by who]      Promueve a TRUSTED
-  learn supersede <id> [--by id2]     Marca obsoleto
+  learn supersede <id> [--by id2]     Marca obsoleto (UNVALIDATED o TRUSTED)
   learn list [--status --category --agent --confidence]
   learn query --agent <x> [--tag t] [--feature f]
 
@@ -150,7 +150,7 @@ function runContext(agent: string, feature: string | undefined): void {
   if (!existsSync(PATHS.progressDir)) mkdirSync(PATHS.progressDir, { recursive: true });
   const outPath = resolve(PATHS.progressDir, `context_${agent}.md`);
   writeFileSync(outPath, bundle, "utf8");
-  const unval = parseEntries(PATHS.unvalidated).length;
+  const unval = parseEntries(PATHS.unvalidated).filter((e) => e.status === "UNVALIDATED").length;
   ok(`Contexto escrito en ${outPath}`);
   if (unval) warn(`${unval} entrada(s) UNVALIDATED incluidas (no son reglas autoritativas)`);
   info(`Bundle: ${bundle.length} caracteres`);

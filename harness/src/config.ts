@@ -37,11 +37,18 @@ export interface KnowledgeEntry {
   body: string;
 }
 
+/** Authority tiers for project docs: current > domain > historical. */
+export type DocTier = "current" | "domain" | "historical";
+
+export const DOC_TIERS: DocTier[] = ["current", "domain", "historical"];
+
 export interface AgentContextManifest {
   /** Project files (relative to project root) injected into the agent context bundle. */
   core: string[];
   /** Knowledge categories surfaced to the agent. `agent` resolves to that agent's KB. */
   knowledge: Exclude<Category, "task">[];
+  /** Project doc tiers surfaced to the agent (always rendered in authority order). Default: current + domain. */
+  docs?: DocTier[];
 }
 
 export interface HarnessConfig {
@@ -71,6 +78,8 @@ export interface HarnessConfig {
   agentKnowledgePattern: string;
   /** Per-agent context bundle manifests. */
   contextManifests: Record<string, AgentContextManifest>;
+  /** Project-owned docs by authority tier (paths relative to project root). */
+  projectDocs: Record<DocTier, string[]>;
 }
 
 const DEFAULT_CONFIG: HarnessConfig = {
@@ -109,6 +118,7 @@ const DEFAULT_CONFIG: HarnessConfig = {
       knowledge: ["domain", "architecture", "failure", "agent"],
     },
   },
+  projectDocs: { current: [], domain: [], historical: [] },
 };
 
 type DeepPartial<T> = {
@@ -166,6 +176,18 @@ export const KNOWLEDGE_FILES: Record<"global" | "domain" | "architecture" | "fai
 
 export function agentKbPath(agent: string): string {
   return resolve(REPO, config.agentKnowledgePattern.replace("{agent}", agent));
+}
+
+/** Every file that may hold knowledge entries: unvalidated + trusted layers + per-agent KBs. */
+export function knowledgeEntryFiles(): string[] {
+  return [
+    PATHS.unvalidated,
+    KNOWLEDGE_FILES.global,
+    KNOWLEDGE_FILES.domain,
+    KNOWLEDGE_FILES.architecture,
+    KNOWLEDGE_FILES.failure,
+    ...config.agents.map((a) => agentKbPath(a)),
+  ];
 }
 
 export const KNOWN_AGENTS: string[] = config.agents;

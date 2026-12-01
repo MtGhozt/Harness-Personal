@@ -16,6 +16,11 @@
     "failure": "knowledge/failures.md"
   },
   "agentKnowledgePattern": "agents/{agent}_kb.md",
+  "projectDocs": {
+    "current": [],
+    "domain": [],
+    "historical": []
+  },
   "contextManifests": {
     "leader": {
       "core": ["AGENTS.md", "feature_list.json", "progress/current.md"],

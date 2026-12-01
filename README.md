@@ -114,7 +114,35 @@ aplican los valores por defecto de `harness/src/config.ts`.
 | `agents` | Nombres de roles. |
 | `knowledgeFiles` | Archivo de conocimiento por categoría. |
 | `agentKnowledgePattern` | Ruta de KB por agente (`agents/{agent}_kb.md`). |
-| `contextManifests` | Por rol: archivos `core` + categorías `knowledge`. |
+| `contextManifests` | Por rol: archivos `core`, categorías `knowledge` y niveles de `docs` (default `["current", "domain"]`). |
+| `projectDocs` | Docs del proyecto por autoridad: `current` (vigentes) > `domain` > `historical`. |
 
 Para un rol nuevo: agregalo a `agents` y definí su entrada en
 `contextManifests`.
+
+### Autoridad de docs y conocimiento en `harness context`
+
+- Los docs de `projectDocs` entran en el bundle en orden de autoridad, cada uno
+  con su etiqueta (`VIGENTE`, `DOMINIO`). Los `historical` solo entran si el
+  manifest del rol los pide, al final y marcados como no autoritativos.
+- De cada capa `TRUSTED` entran solo las entradas `TRUSTED`; las
+  `SUPERSEDED` se omiten. Un archivo de knowledge escrito a mano (sin entradas
+  estructuradas) entra completo.
+- Lo `UNVALIDATED` va aparte, bajo `⚠ UNVALIDATED — NO es regla autoritativa`.
+- `harness learn supersede <id> --by <id-nuevo>` funciona sobre entradas
+  `UNVALIDATED` y `TRUSTED` (incluidas las KB por agente) y conserva el
+  preámbulo del archivo. Queda así:
+
+```
+<!-- knowledge-entry
+id: GLOB-001
+category: global
+confidence: high
+status: SUPERSEDED
+source: docs/requisitos.md
+created: 2026-01-10T12:00:00.000Z
+validated: 2026-03-02T09:30:00.000Z supersededBy:GLOB-004
+-->
+## Regla vieja que ya no aplica
+...
+```
