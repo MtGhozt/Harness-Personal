@@ -47,16 +47,18 @@ Solo errores reales. No copies lecciones ni bugs de otros proyectos.
 
 1. **Lecturas estrechas.** Buscá con `rg -n` y leé solo el rango de líneas que necesitás. No leas
    enteros archivos de más de ~300 líneas. No releas un archivo que acabás de editar.
-2. **Comandos quietos.** Iterá con el chequeo más barato. Gate completo: una vez por paso al
+2. **Orden de herramientas.** Primero las ediciones; compilá y probá en una llamada posterior,
+   nunca en la misma tanda que los writes.
+3. **Comandos quietos.** Iterá con el chequeo más barato. Gate completo: una vez por paso al
    final, más una después de un intento de arreglo; modo quieto (`-q`, `--silent`, reporter
    `dot`). Ante una falla, mirá solo el primer error.
-3. **Al delegar:** un subagente por paso, con modelo pineado (`.cursor/agents/*-step` para trabajo
+4. **Al delegar:** un subagente por paso, con modelo pineado (`.cursor/agents/*-step` para trabajo
    mecánico o medio, `*-hard` para lo difícil), en serie, nunca dos escritores sobre los mismos
    archivos. Brief = texto del paso + pistas de archivos + gate. Reporte de vuelta ≤10 líneas:
    qué cambió, archivos, hash del commit, resultado del gate, lo no verificado, bloqueos. Sin
    diffs ni logs pegados.
-4. **Sin trabajo extra.** Ni tests que nadie pidió ni pasadas de "re-verificar": si el gate pasó y
+5. **Sin trabajo extra.** Ni tests que nadie pidió ni pasadas de "re-verificar": si el gate pasó y
    `git commit` salió 0, seguí.
-5. **Chats cortos.** No metas 10+ pasos en un mismo chat: partí en chats de 2–3 pasos ("hacé los
+6. **Chats cortos.** No metas 10+ pasos en un mismo chat: partí en chats de 2–3 pasos ("hacé los
    pasos X–Y de <plan>, leé AGENTS.md primero").
-6. **Reporte final:** una línea por paso (hash + una frase), lo no verificado y lo pendiente.
+7. **Reporte final:** una línea por paso (hash + una frase), lo no verificado y lo pendiente.
