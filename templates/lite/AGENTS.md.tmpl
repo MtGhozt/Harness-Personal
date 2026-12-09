@@ -16,7 +16,7 @@
 | Ruta | Qué vive ahí |
 |---|---|
 | `TODO` | TODO |
-| `docs/harness/` | este harness: lecciones, arquitectura, features, testing, roadmap |
+| `docs/harness/` | este harness: lecciones, errores del producto, arquitectura, features, testing, roadmap |
 
 ## Gate (cada commit de código)
 
@@ -42,7 +42,8 @@ TODO: comando de gate
 <!-- Bloque gestionado por `harness sync --core-only`. Editá fuera de este bloque; si lo editás, sync lo respeta y no lo pisa. -->
 ## Antes de empezar
 
-1. Leé este archivo y `docs/harness/LESSONS.md` (errores a no repetir).
+1. Leé este archivo, `docs/harness/LESSONS.md` (flujo del agente) y
+   `docs/harness/ERRORS.md` (bugs del producto; si el síntoma coincide, empezá por ese fix).
 2. Mirá `docs/harness/ARCHITECTURE.md` para los módulos que vas a tocar y
    `docs/harness/FEATURES.md` para no rehacer ni romper lo que existe.
 3. `docs/harness/TESTING.md`: cómo se testea y qué no se puede testear.
@@ -80,7 +81,8 @@ Si hay duda, no delegues. El número de archivos no decide.
 ## Después de cada tarea
 
 - Gate en verde y un commit por paso.
-- Entrada en `docs/harness/LESSONS.md` si un error costó tiempo.
+- Entrada en `docs/harness/LESSONS.md` si un error de flujo del agente costó tiempo; en
+  `docs/harness/ERRORS.md` si fue un bug visible del producto.
 - Actualizá `FEATURES.md` (comportamiento nuevo o cambiado), `ROADMAP.md` (lo que falta),
   `ARCHITECTURE.md` (módulos o flujo de datos) y `TESTING.md` (patrones de test nuevos).
   Reemplazá líneas viejas en vez de agregar al infinito.

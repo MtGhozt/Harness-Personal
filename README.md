@@ -26,8 +26,9 @@ puertas humanas de aprobación y memoria con niveles de confianza.
   con un motivo nombrado (exploración larga, escritores en paralelo en archivos
   disjuntos, chat que hay que partir, verificación independiente de un cambio
   de alto riesgo). El número de archivos no decide.
-- **Lecciones:** cada error que costó tiempo deja una entrada en
-  `docs/harness/LESSONS.md` (síntoma → causa → fix + commit → guarda).
+- **Lecciones:** errores de flujo del agente → `docs/harness/LESSONS.md`; bugs
+  visibles del producto → `docs/harness/ERRORS.md` (opcional; si el síntoma
+  coincide, empezá por ese fix). Formato: síntoma → causa → fix + commit → guarda.
 
 ## Perfil `sdd`: control-plane determinista
 
@@ -40,9 +41,9 @@ puertas humanas de aprobación y memoria con niveles de confianza.
   `harness context` nunca presenta lo `UNVALIDATED` como autoritativo.
 - Todo el layout sale de `harness.config.json`.
 
-`knowledge/`, `specs/`, `feature_list.json` y `docs/harness/LESSONS.md`
-pertenecen al proyecto: el harness los siembra vacíos una vez y nunca los
-vuelve a escribir.
+`knowledge/`, `specs/`, `feature_list.json`, `docs/harness/LESSONS.md` y
+`docs/harness/ERRORS.md` pertenecen al proyecto: el harness los siembra vacíos
+una vez y nunca los vuelve a escribir.
 
 ## Plantillas
 
@@ -61,8 +62,8 @@ Cada entrada del manifest tiene un modo:
 - `block`: solo el bloque entre `<!-- harness:core:begin -->` y
   `<!-- harness:core:end -->` es del harness; stack, mapa del repo y gate son del
   proyecto (`AGENTS.md`, convenciones, `.cursor/agents/<proyecto>-step|hard.md`).
-- `seed`: se copia una vez y es del proyecto (`LESSONS.md`, `knowledge/`,
-  `specs/`, esqueletos de docs).
+- `seed`: se copia una vez y es del proyecto (`LESSONS.md`, `ERRORS.md`,
+  `knowledge/`, `specs/`, esqueletos de docs).
 
 Los punteros por herramienta son de una línea y apuntan a `AGENTS.md`. Las
 plantillas de `.cursor/agents/` traen `model: TODO-pinear-modelo`: pineá un
@@ -124,8 +125,8 @@ C:\ruta\a\Harness-Personal\bin\harness.ps1 sync . --core-only --write   # aplica
 ```
 
 - Solo toca lo `managed` y los bloques `harness:core`. Nunca escribe
-  `docs/harness/LESSONS.md`, `knowledge/`, `specs/`, `feature_list.json` ni
-  las secciones de stack, mapa y gate de `AGENTS.md`.
+  `docs/harness/LESSONS.md`, `docs/harness/ERRORS.md`, `knowledge/`, `specs/`,
+  `feature_list.json` ni las secciones de stack, mapa y gate de `AGENTS.md`.
 - Si editaste un archivo o bloque core, lo deja como está y avisa
   ("editado por el usuario, se omite"). `--force` lo reemplaza igual.
 - Antes de escribir copia lo reemplazado a `.harness/backup/<fecha>/`.

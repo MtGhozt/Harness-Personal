@@ -58,7 +58,14 @@ export const END = "<!-- harness:core:end -->";
 const STATE_FILE = ".harness/state.json";
 
 /** Project-owned paths that sync must never write, whatever the manifest says. */
-const PROTECTED = [/^docs\/harness\/LESSONS\.md$/, /^knowledge\//, /^specs\//, /^feature_list\.json$/, /^\.harness\//];
+const PROTECTED = [
+  /^docs\/harness\/LESSONS\.md$/,
+  /^docs\/harness\/ERRORS\.md$/,
+  /^knowledge\//,
+  /^specs\//,
+  /^feature_list\.json$/,
+  /^\.harness\//,
+];
 
 export function harnessVersion(): string {
   return (JSON.parse(readFileSync(join(HARNESS_ROOT, "package.json"), "utf8")) as { version: string }).version;

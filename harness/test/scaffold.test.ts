@@ -76,6 +76,7 @@ test("init defaults to the lite profile and fills the project name", () => {
       ".gitattributes",
       ".editorconfig",
       "docs/harness/LESSONS.md",
+      "docs/harness/ERRORS.md",
       "docs/harness/ARCHITECTURE.md",
       "docs/harness/FEATURES.md",
       "docs/harness/TESTING.md",
@@ -241,18 +242,24 @@ test("sync never overwrites files the user edited", () => {
   }
 });
 
-test("sync never touches LESSONS.md or knowledge/, even with --force", () => {
+test("sync never touches LESSONS.md, ERRORS.md or knowledge/, even with --force", () => {
   const box = sandbox();
   try {
-    harness(box, "init", "p", "--profile", "sdd");
+    harness(box, "init", "p");
     const dir = join(box, "p");
     writeFileSync(join(dir, "docs/harness/LESSONS.md"), "# my lessons\n", "utf8");
-    writeFileSync(join(dir, "knowledge/global.md"), "# my knowledge\n", "utf8");
-    rmSync(join(dir, "knowledge/domain.md"));
+    writeFileSync(join(dir, "docs/harness/ERRORS.md"), "# my errors\n", "utf8");
     harness(box, "sync", "p", "--core-only", "--write", "--force");
     assert.equal(read(dir, "docs/harness/LESSONS.md"), "# my lessons\n");
-    assert.equal(read(dir, "knowledge/global.md"), "# my knowledge\n");
-    assert.ok(!existsSync(join(dir, "knowledge/domain.md")));
+    assert.equal(read(dir, "docs/harness/ERRORS.md"), "# my errors\n");
+
+    harness(box, "init", "sdd-p", "--profile", "sdd");
+    const sdd = join(box, "sdd-p");
+    writeFileSync(join(sdd, "knowledge/global.md"), "# my knowledge\n", "utf8");
+    rmSync(join(sdd, "knowledge/domain.md"));
+    harness(box, "sync", "sdd-p", "--core-only", "--write", "--force");
+    assert.equal(read(sdd, "knowledge/global.md"), "# my knowledge\n");
+    assert.ok(!existsSync(join(sdd, "knowledge/domain.md")));
   } finally {
     rmSync(box, { recursive: true, force: true });
   }

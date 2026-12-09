@@ -25,6 +25,7 @@
     { "src": "lite/FEATURES.md", "dest": "docs/harness/FEATURES.md", "profiles": ["lite"], "mode": "seed" },
     { "src": "lite/TESTING.md", "dest": "docs/harness/TESTING.md", "profiles": ["lite"], "mode": "seed" },
     { "src": "lite/ROADMAP.md", "dest": "docs/harness/ROADMAP.md", "profiles": ["lite"], "mode": "seed" },
+    { "src": "lite/ERRORS.md", "dest": "docs/harness/ERRORS.md", "profiles": ["lite"], "mode": "seed" },
 
     { "src": "sdd/harness.config.json.example", "dest": "harness.config.json", "profiles": ["sdd"], "mode": "seed" },
     { "src": "sdd/feature_list.json.example", "dest": "feature_list.json", "profiles": ["sdd"], "mode": "seed" },

@@ -23,8 +23,11 @@ navegador o del sistema). Si un paso los necesita, pedí que el usuario lo haga.
 
 ## Lecciones
 
-Cada error que costó tiempo deja una entrada en `docs/harness/LESSONS.md`, la más nueva al final,
-con este formato fijo:
+- Errores de flujo del agente → `docs/harness/LESSONS.md`.
+- Bugs visibles del producto → `docs/harness/ERRORS.md` (opcional en lite). Si el síntoma
+  coincide, empezá por ese fix.
+
+Cada entrada, la más nueva al final, con este formato fijo:
 
 ```
 ## AAAA-MM-DD — título corto
@@ -34,7 +37,7 @@ Fix: qué cambió (commit).
 Guarda: el test o la regla que lo mantiene arreglado.
 ```
 
-Solo errores reales. No copies lecciones de otros proyectos.
+Solo errores reales. No copies lecciones ni bugs de otros proyectos.
 
 ## Presupuesto de tokens
 
