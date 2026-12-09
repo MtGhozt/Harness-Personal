@@ -59,4 +59,6 @@ decisión contraintuitiva). Los nombres hacen el resto.
   un commit de feature.
 - Commits chicos, uno por paso, con el estilo del historial. Push solo con pedido explícito.
 - Antes de commitear: `git status --short` y `git diff --stat` para ver que solo entra lo tuyo.
+- Después de crear archivos nuevos: `git status --untracked-files=all` y, si falta algo,
+  `git check-ignore -v <ruta>`. Una regla de `.gitignore` puede esconder una carpeta de código.
 <!-- harness:core:end -->
