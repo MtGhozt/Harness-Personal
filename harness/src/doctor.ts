@@ -31,6 +31,8 @@ export function runDoctor(dirArg: string): DoctorReport {
   const name = state?.projectName ?? basename(dir);
   const r: DoctorReport = { dir, profile, oks: [], warnings: [], errors: [] };
   if (state) r.oks.push(`Perfil ${state.profile} (harness ${state.harnessVersion})`);
+  else if (existsSync(join(dir, "AGENTS.md")) && existsSync(join(dir, "docs", "harness")))
+    r.warnings.push("Falta .harness/state.json: harness armado a mano, sin adoptar con init");
   else r.errors.push("Falta .harness/state.json: el repo no fue adoptado con harness init");
 
   const entries = manifestEntries(profile, { name, slug: state?.projectSlug ?? slugify(name) });

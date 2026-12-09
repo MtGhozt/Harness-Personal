@@ -288,3 +288,26 @@ test("doctor is read-only and flags missing core files, BOM, CRLF and an unconfi
     rmSync(box, { recursive: true, force: true });
   }
 });
+
+test("doctor warns (not errors) when state.json is missing but AGENTS.md and docs/harness/ exist", () => {
+  const box = sandbox();
+  try {
+    harness(box, "init", "p");
+    const dir = join(box, "p");
+    rmSync(join(dir, ".harness/state.json"));
+    const before = snapshot(dir);
+    const r = harness(box, "doctor", "p");
+    assert.equal(r.status, 0, r.out);
+    assert.match(r.out, /\[WARN\].*armado a mano.*sin adoptar con init/);
+    assert.doesNotMatch(r.out, /\[FAIL\].*state\.json/);
+    assert.deepEqual(snapshot(dir), before);
+
+    const empty = join(box, "empty");
+    mkdirSync(empty);
+    const bare = harness(box, "doctor", "empty");
+    assert.equal(bare.status, 1, bare.out);
+    assert.match(bare.out, /\[FAIL\].*state\.json.*no fue adoptado con harness init/);
+  } finally {
+    rmSync(box, { recursive: true, force: true });
+  }
+});
