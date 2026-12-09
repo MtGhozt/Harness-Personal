@@ -45,9 +45,12 @@ decisión contraintuitiva). Los nombres hacen el resto.
   `if ($?) { ... }`.
 - Sin heredocs de bash (`<<EOF`). Commit multilínea: varios `-m "..."`, o un here-string literal
   `@'...'@` con el cierre `'@` al inicio de la línea.
-- `$` dentro de comillas dobles se interpola (`"$var"`, `"$&"`, `"$_"`): usá comillas simples
-  para texto literal y para las regex de `-replace`. Mejor todavía: no parchees archivos con
+- `$` dentro de comillas dobles se interpola (`"$var"`, `"$&"`, `"$_"`). Las comillas dobles
+  también comen backticks y `${...}`: usá comillas simples para texto literal y para las regex
+  de `-replace`, o las herramientas del editor. Mejor todavía: no parchees archivos con
   `-replace`; usá el editor.
+- `[void](Funcion ...)` descarta toda la salida (stdout y el valor de retorno). Si ese resultado
+  importa, usá `Write-Host` o asigná a una variable.
 - Rutas con espacios siempre entre comillas. No asumas `bash` ni `python3`: Node sí está.
 
 ## Git
