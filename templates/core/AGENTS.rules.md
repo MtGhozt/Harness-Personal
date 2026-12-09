@@ -14,6 +14,10 @@
 - Si falta información o la decisión es del usuario, preguntá antes de implementar.
 - Código con licencias incompatibles (AGPL, PolyForm Noncommercial, etc.): copiá ideas, nunca
   código.
+- **Anti-bucle:** si el mismo fallo del gate o el mismo bug sobrevive a dos intentos con el mismo
+  enfoque, PARÁ. En el reporte: qué intentaste, qué falló y tu mejor hipótesis; después preguntá.
+  No pruebes un tercer enfoque en silencio.
+- No releas archivos grandes que ya leíste en este chat: reutilizá lo que ya tenés.
 
 ## Secretos (deny-list)
 
@@ -43,8 +47,9 @@ Solo errores reales. No copies lecciones ni bugs de otros proyectos.
 
 1. **Lecturas estrechas.** Buscá con `rg -n` y leé solo el rango de líneas que necesitás. No leas
    enteros archivos de más de ~300 líneas. No releas un archivo que acabás de editar.
-2. **Comandos quietos.** Iterá con el chequeo más barato; corré el gate una vez por paso, al final,
-   en modo quieto (`-q`, `--silent`, reporter `dot`). Ante una falla, mirá solo el primer error.
+2. **Comandos quietos.** Iterá con el chequeo más barato. Gate completo: una vez por paso al
+   final, más una después de un intento de arreglo; modo quieto (`-q`, `--silent`, reporter
+   `dot`). Ante una falla, mirá solo el primer error.
 3. **Al delegar:** un subagente por paso, con modelo pineado (`.cursor/agents/*-step` para trabajo
    mecánico o medio, `*-hard` para lo difícil), en serie, nunca dos escritores sobre los mismos
    archivos. Brief = texto del paso + pistas de archivos + gate. Reporte de vuelta ≤10 líneas:
